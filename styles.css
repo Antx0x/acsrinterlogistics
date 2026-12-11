@@ -147,8 +147,12 @@ button, input, select, textarea { font: inherit; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--orange); background: white; }
 .field textarea { min-height: 100px; resize: vertical; }
 .form-submit { margin-top: 18px; border: 0; cursor: pointer; }
-.form-success { display: none; margin: 13px 0 0; padding: 10px 12px; background: #edf6ef; color: #326442; font-size: 11px; }
-.form-success.visible { display: block; }
+.form-feedback { display: none; margin: 13px 0 0; padding: 10px 12px; font-size: 11px; }
+.form-feedback.visible { display: block; }
+.form-feedback.success { background: #edf6ef; color: #326442; }
+.form-feedback.error { background: #fff0ec; color: #a63d22; }
+.form-submit:disabled { opacity: .7; cursor: wait; }
+.honeypot { display: none !important; }
 .site-footer { color: #cbd4dc; background: #0c1927; }
 .footer-main { display: grid; grid-template-columns: 1.3fr .8fr .8fr 1.1fr; gap: 55px; padding-top: 65px; padding-bottom: 52px; }
 .brand-light .brand-word { color: white; }
