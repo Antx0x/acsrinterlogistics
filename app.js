@@ -115,9 +115,9 @@ function ctaBand(label) {
 }
 
 function homePage() {
-  return '<section class="hero"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">Transport rutier, maritim și aerian</p><h1>Transport Marfă<br><em>Internațional</em></h1><p>Organizăm transporturi de marfă din România către destinații din Europa și din lume. Spune-ne ruta, marfa și termenul, iar noi analizăm opțiunile potrivite.</p><div class="hero-actions"><a class="button button-primary" href="/contact">Solicită o ofertă <span>↗</span></a><a class="button button-ghost" href="/transporturi">Descoperă transporturile <span>→</span></a></div></div><span class="hero-note">O rută clară pentru fiecare expediție</span></div></section>" +
+  return '<section class="hero"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">Transport rutier, maritim și aerian</p><h1>Transport Marfă<br><em>Internațional</em></h1><p>Organizăm transporturi de marfă din România către destinații din Europa și din lume. Spune-ne ruta, marfa și termenul, iar noi analizăm opțiunile potrivite.</p><div class="hero-actions"><a class="button button-primary" href="/contact">Solicită o ofertă <span>↗</span></a><a class="button button-ghost" href="/transporturi">Descoperă transporturile <span>→</span></a></div></div><span class="hero-note">O rută clară pentru fiecare expediție</span></div></section>' +
     '<section class="section section-cream"><div class="container">' + heading("Soluții de transport", "Marfa ta, pe drumul potrivit.", "De la o expediție locală la un transport internațional, analizăm împreună modalitatea potrivită pentru fiecare marfă.", true) + '<div class="service-grid">' + serviceItems.map(serviceCard).join("") + "</div></div></section>" +
-    '<section class="section"><div class="container split-section"><div class="split-visual"><img src="/assets/hero-truck.png" alt="Camion de marfă pe o șosea europeană" loading="lazy"><div class="experience-card"><strong>ACSR</strong><span>soluții logistice pentru afacerea ta</span></div></div><div class="split-copy"><p class="eyebrow">Despre ACSR Interlogistics</p><h2>Un singur punct de contact pentru expediția ta.</h2><p>Fiecare transport are propriile cerințe. Discutăm despre marfă, rută și termen, apoi analizăm opțiunile de transport disponibile pentru solicitarea ta.</p><ul class="check-list"><li>Planificare în funcție de marfă și destinație</li><li>Opțiuni de camion complet sau grupaj</li><li>Contact direct pentru detaliile expediției</li></ul><a href="/prezentare" class="text-link">Află mai multe despre noi <span>→</span></a></div></div></section>" +
+    '<section class="section"><div class="container split-section"><div class="split-visual"><img src="/assets/hero-truck.png" alt="Camion de marfă pe o șosea europeană" loading="lazy"><div class="experience-card"><strong>ACSR</strong><span>soluții logistice pentru afacerea ta</span></div></div><div class="split-copy"><p class="eyebrow">Despre ACSR Interlogistics</p><h2>Un singur punct de contact pentru expediția ta.</h2><p>Fiecare transport are propriile cerințe. Discutăm despre marfă, rută și termen, apoi analizăm opțiunile de transport disponibile pentru solicitarea ta.</p><ul class="check-list"><li>Planificare în funcție de marfă și destinație</li><li>Opțiuni de camion complet sau grupaj</li><li>Contact direct pentru detaliile expediției</li></ul><a href="/prezentare" class="text-link">Află mai multe despre noi <span>→</span></a></div></div></section>' +
     '<section class="stats-strip"><div class="container stats-grid"><div class="stat"><strong>Rutier</strong><span>transport intern și european</span></div><div class="stat"><strong>FTL / LTL</strong><span>camion complet sau grupaj</span></div><div class="stat"><strong>Maritim</strong><span>container complet sau grupaj</span></div><div class="stat"><strong>Aerian</strong><span>opțiuni pentru expedieri urgente</span></div></div></section>' + ctaBand();
 }
 
@@ -203,7 +203,7 @@ function countryPage(country) {
   const related = allCountries.filter(function(item) {
     return item.continentSlug === country.continentSlug && item.slug !== country.slug;
   }).slice(0, 5).map(function(item) {
-    return '<a class="country-link" href="' + item.path + '">Transport marfă ' + item.name + "</a>";
+    return '<a class="country-link" href="' + item.path + '">Transport marfă ' + item.name + '</a>';
   }).join("");
   return {
     key: country.slug,
@@ -216,10 +216,47 @@ function countryPage(country) {
     metaTitle: "Transport marfă " + country.name + " din România | ACSR Interlogistics",
     description: "Solicită o ofertă pentru transport marfă România–" + country.name + ". Analizăm ruta, tipul încărcăturii și opțiunile de transport disponibile.",
     navKey: "destinatii",
-    body: '<section class="section section-cream"><div class="container">' + heading("Transport internațional de marfă", "Transport marfă din România către " + country.name + " și retur.", country.intro, false) + '<div class="route-grid"><article class="info-card"><span class="service-number">RUTA 01</span><h3>România → ' + country.name + "</h3><p>Trimite localitatea de încărcare, adresa de destinație, tipul mărfii și data la care aceasta este pregătită.</p></article><article class="info-card"><span class="service-number">RUTA 02</span><h3>" + country.name + " → România</h3><p>Putem analiza și transportul de retur. Include punctul de preluare, destinația din România și condițiile de manipulare.</p></article></div></div></section><section class="section"><div class="container">' + heading("Opțiuni de transport", "Alegem varianta după marfă și termen.", modeCopy, false) + '<div class="info-grid"><article class="info-card"><div class="info-card-icon">↗</div><h3>Camion complet · FTL</h3><p>O variantă de evaluat pentru încărcături care necesită un vehicul dedicat sau un traseu planificat direct.</p></article><article class="info-card"><div class="info-card-icon">▤</div><h3>Transport în grupaj · LTL</h3><p>Pentru partide parțiale, trimite numărul de paleți, dimensiunile și greutatea pentru analiza volumului.</p></article><article class="info-card"><div class="info-card-icon">◎</div><h3>Rută și livrare</h3><p>' + country.focus + '</p></article></div></div></section><section class="section section-cream"><div class="container split-section"><div class="split-copy"><p class="eyebrow">Detalii utile pentru ofertă</p><h2>Ce să incluzi în solicitarea pentru " + country.name + "?</h2><p>O cerere completă ne ajută să înțelegem expediția și să verificăm opțiunile disponibile.</p><ul class="check-list"><li>Localitățile și adresele de încărcare și descărcare</li><li>Tipul mărfii, numărul de paleți, greutatea și dimensiunile</li><li>Data la care marfa este pregătită și termenul dorit</li><li>Condițiile speciale de manipulare sau documentele cunoscute</li></ul><a class="button button-primary" href="/contact">Cere ofertă pentru " + country.name + " <span>↗</span></a></div><div class="info-card country-city-card"><div class="info-card-icon">⌖</div><h3>Orașe de menționat în solicitare</h3><p>Exemple de centre pe care le poți include în cererea de transport:</p><p class="country-cities">" + country.cities + "</p><p>Confirmăm disponibilitatea și traseul după primirea detaliilor complete.</p></div></div></section><section class="section"><div class="container">' + heading("Mai multe destinații", "Explorează alte țări din " + country.continent + ".", "Deschide o altă pagină de destinație sau trimite direct solicitarea ta.", false) + '<div class="country-links">' + related + '</div><a class="text-link" href="/destinatii">Vezi toate destinațiile <span>→</span></a></div></section>'
+    body: `
+      <section class="section section-cream">
+        <div class="container">
+          ${heading("Transport internațional de marfă", "Transport marfă din România către " + country.name + " și retur.", country.intro, false)}
+          <div class="route-grid">
+            <article class="info-card"><span class="service-number">RUTA 01</span><h3>România → ${country.name}</h3><p>Trimite localitatea de încărcare, adresa de destinație, tipul mărfii și data la care aceasta este pregătită.</p></article>
+            <article class="info-card"><span class="service-number">RUTA 02</span><h3>${country.name} → România</h3><p>Putem analiza și transportul de retur. Include punctul de preluare, destinația din România și condițiile de manipulare.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          ${heading("Opțiuni de transport", "Alegem varianta după marfă și termen.", modeCopy, false)}
+          <div class="info-grid">
+            <article class="info-card"><div class="info-card-icon">↗</div><h3>Camion complet · FTL</h3><p>O variantă de evaluat pentru încărcături care necesită un vehicul dedicat sau un traseu planificat direct.</p></article>
+            <article class="info-card"><div class="info-card-icon">▤</div><h3>Transport în grupaj · LTL</h3><p>Pentru partide parțiale, trimite numărul de paleți, dimensiunile și greutatea pentru analiza volumului.</p></article>
+            <article class="info-card"><div class="info-card-icon">◎</div><h3>Rută și livrare</h3><p>${country.focus}</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-cream">
+        <div class="container split-section">
+          <div class="split-copy">
+            <p class="eyebrow">Detalii utile pentru ofertă</p>
+            <h2>Ce să incluzi în solicitarea pentru ${country.name}?</h2>
+            <p>O cerere completă ne ajută să înțelegem expediția și să verificăm opțiunile disponibile.</p>
+            <ul class="check-list"><li>Localitățile și adresele de încărcare și descărcare</li><li>Tipul mărfii, numărul de paleți, greutatea și dimensiunile</li><li>Data la care marfa este pregătită și termenul dorit</li><li>Condițiile speciale de manipulare sau documentele cunoscute</li></ul>
+            <a class="button button-primary" href="/contact">Cere ofertă pentru ${country.name} <span>↗</span></a>
+          </div>
+          <div class="info-card country-city-card"><div class="info-card-icon">⌖</div><h3>Orașe de menționat în solicitare</h3><p>Exemple de centre pe care le poți include în cererea de transport:</p><p class="country-cities">${country.cities}</p><p>Confirmăm disponibilitatea și traseul după primirea detaliilor complete.</p></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          ${heading("Mai multe destinații", "Explorează alte țări din " + country.continent + ".", "Deschide o altă pagină de destinație sau trimite direct solicitarea ta.", false)}
+          <div class="country-links">${related}</div>
+          <a class="text-link" href="/destinatii">Vezi toate destinațiile <span>→</span></a>
+        </div>
+      </section>`
   };
 }
-
 function pageHero(page) {
   const crumbs = page.path
     ? '<a href="/">Acasă</a> &nbsp; / &nbsp; <a href="/destinatii">Destinații</a> &nbsp; / &nbsp; ' + page.continent + ' &nbsp; / &nbsp; ' + page.name
