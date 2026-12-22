@@ -1,27 +1,25 @@
 # ACSR Interlogistics — site static
 
-Site de prezentare în română: Acasă, Despre noi, Transporturi, Servicii, Destinații, Ce transportăm și Contact. Nu folosește un framework sau un build.
+Site de prezentare în română, realizat cu HTML, CSS și JavaScript simplu. Include pagini despre companie, transporturi, servicii, tipuri de marfă, contact și destinații individuale pentru țări din Europa, Asia, America și Africa.
+
+## Rute și SEO
+
+- Paginile folosesc adrese curate, precum `/prezentare` și `/destinatii/europa/belgia`.
+- `wrangler.jsonc` configurează fișierele statice și fallback-ul SPA, astfel încât paginile să se deschidă și prin acces direct sau refresh.
+- `sitemap.xml` enumeră paginile publice; `robots.txt` îl indică motoarelor de căutare.
+- Titlul, descrierea, adresa canonical și datele structurate se actualizează pentru fiecare pagină.
 
 ## Formularul Web3Forms
 
-Formularul de ofertă este pregătit pentru Web3Forms și trimite din browser, fără server propriu.
+Formularul de ofertă trimite din browser prin Web3Forms, fără server propriu. Cheia de acces este folosită de formularul existent; verifică în contul Web3Forms că notificările ajung la adresa dorită și că domeniul public este autorizat.
 
-1. Creează un Access Key în contul Web3Forms, cu adresa unde vrei să primești solicitările.
-2. În `app.js`, caută `PUNE_AICI_CHEIA_WEB3FORMS` și înlocuiește placeholderul cu cheia ta.
-3. Publică din nou site-ul; testarea trimiterii trebuie făcută după ce site-ul este găzduit.
+## Publicare pe Cloudflare
 
-## Publicare pe Cloudflare Pages prin GitHub
+Repository-ul este pregătit pentru publicarea statică prin `npx wrangler deploy`, conform configurației din `wrangler.jsonc`. Fișierele de control și README-ul sunt excluse din activele publice prin `.assetsignore`. Dacă repository-ul este conectat la Workers Builds, un push pe ramura configurată pornește publicarea automată.
 
-1. Fă push pe GitHub cu fișierele proiectului.
-2. În Cloudflare, deschide **Workers & Pages** și creează un proiect **Pages** din GitHub.
-3. Alege repository-ul și configurează: production branch `main`, framework preset `None`, build command `exit 0`, build output directory `.`.
-4. Apasă **Save and Deploy**. Pagina principală este `index.html`, aflat în rădăcina repository-ului.
+## Actualizare conținut
 
-După conectarea GitHub, push-urile noi se publică automat. Hostingul fișierelor statice Cloudflare Pages nu cere un server sau un plan Pro.
-
-## Înainte de lansare
-
-- Înlocuiește telefonul, emailul, locația și programul demo cu datele firmei.
-- Verifică textele și serviciile în `app.js`, culorile și aspectul în `styles.css`.
-- Imaginile demo generate se află în `assets/`.
-- Unele subdomenii gratuite de hosting pot fi respinse de protecțiile Web3Forms. Dacă formularul nu trimite de pe adresa `*.pages.dev`, verifică politica lor de domenii; poate fi nevoie de un domeniu propriu și aprobarea Web3Forms.
+- Paginile și textele se modifică în `app.js`.
+- Aspectul și comportamentul responsive se modifică în `styles.css`.
+- Numerele de telefon sunt definite în `app.js` și apar în bara de sus, pagina de contact și footer.
+- Imaginile demo sunt în `assets/`.
