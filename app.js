@@ -34,11 +34,53 @@ const serviceItems = [
   }
 ];
 
+const additionalEuropeanCountries = [
+  { slug: "albania", name: "Albania", cities: "Tirana, Durrës, Vlorë și Shkodër", intro: "Pentru transport de marfă România–Albania, analizăm ruta în funcție de localitățile exacte, încărcătură și termen.", focus: "Precizează dacă punctul de livrare este în interiorul țării sau într-o zonă de coastă și include codul poștal, dacă îl ai." },
+  { slug: "andorra", name: "Andorra", cities: "Andorra la Vella, Escaldes-Engordany, Encamp și La Massana", intro: "Expedițiile România–Andorra se evaluează după adresa exactă, volumul mărfii și condițiile de acces la destinație.", focus: "Include adresa completă și dimensiunile mărfii; relieful și accesul la punctul de livrare pot influența planificarea." },
+  { slug: "armenia", name: "Armenia", cities: "Erevan, Gyumri, Vanadzor și Hrazdan", intro: "Pentru transport România–Armenia, ruta și combinația de servicii se stabilesc după origine, destinație și tipul mărfii.", focus: "Menționează localitatea exactă și dacă ai nevoie de transport până la adresă sau până la un terminal." },
+  { slug: "azerbaidjan", name: "Azerbaidjan", cities: "Baku, Ganja, Sumqayit și Lankaran", intro: "O solicitare România–Azerbaidjan se analizează după punctele de plecare și livrare, volum și calendarul expedierii.", focus: "Indică adresa sau terminalul de destinație și include orice cerință cunoscută de manipulare ori documentare." },
+  { slug: "belarus", name: "Belarus", cities: "Minsk, Brest, Gomel și Grodno", intro: "Pentru o expediție România–Belarus verificăm mai întâi disponibilitatea rutei și condițiile aplicabile transportului.", focus: "Trimite descrierea mărfii, punctele exacte și documentele disponibile; condițiile se confirmă înainte de ofertare." },
+  { slug: "bosnia-si-hertegovina", name: "Bosnia și Herțegovina", cities: "Sarajevo, Banja Luka, Mostar și Tuzla", intro: "Transportul România–Bosnia și Herțegovina se planifică după destinația exactă și detaliile încărcăturii.", focus: "Precizează orașul, adresa și programul de recepție pentru a putea evalua accesul și intervalul de livrare." },
+  { slug: "croatia", name: "Croația", cities: "Zagreb, Rijeka, Split și Osijek", intro: "Pentru marfă către Croația, analizăm ruta și modalitatea potrivită în funcție de destinație, volum și termen.", focus: "Dacă livrarea este pe coastă sau pe o insulă, precizează punctul final și eventualele segmente suplimentare." },
+  { slug: "cipru", name: "Cipru", cities: "Nicosia, Limassol, Larnaca și Paphos", intro: "Expedițiile România–Cipru pot necesita transport maritim sau aerian, alături de segmente rutiere la capetele rutei.", focus: "Menționează dacă destinația este în Nicosia, într-un port sau într-un aeroport și dacă este necesară livrare la adresă." },
+  { slug: "cehia", name: "Cehia", cities: "Praga, Brno, Ostrava și Plzeň", intro: "Pentru transport România–Cehia, oferta se construiește pornind de la localități, greutate, dimensiuni și data disponibilității mărfii.", focus: "Include codurile poștale și programul de încărcare și descărcare, mai ales dacă sunt mai multe puncte." },
+  { slug: "danemarca", name: "Danemarca", cities: "Copenhaga, Aarhus, Odense și Aalborg", intro: "Solicitările România–Danemarca sunt analizate în funcție de destinație, tipul mărfii și termenul dorit.", focus: "Precizează dacă livrarea este pe continent sau pe o insulă și trimite adresa completă pentru planificarea accesului." },
+  { slug: "estonia", name: "Estonia", cities: "Tallinn, Tartu, Narva și Pärnu", intro: "Pentru marfă către Estonia, verificăm ruta și opțiunile de transport după punctele exacte și calendarul expedierii.", focus: "Indică dacă marfa ajunge la un depozit, terminal sau adresă comercială și include programul de recepție." },
+  { slug: "finlanda", name: "Finlanda", cities: "Helsinki, Tampere, Turku și Oulu", intro: "Transportul România–Finlanda se evaluează după regiunea de destinație, volumul mărfii și termenul solicitat.", focus: "Include codul poștal și dacă destinația este pe continent sau într-o zonă care necesită o conexiune suplimentară." },
+  { slug: "georgia", name: "Georgia", cities: "Tbilisi, Batumi, Kutaisi și Poti", intro: "O expediție România–Georgia poate necesita o combinație de transport rutier și multimodal, stabilită după locațiile exacte.", focus: "Precizează orașul sau terminalul, dimensiunile mărfii și dacă este necesară preluarea ori livrarea la adresă." },
+  { slug: "islanda", name: "Islanda", cities: "Reykjavík, Akureyri, Keflavík și Hafnarfjörður", intro: "Pentru marfă între România și Islanda, analizăm transportul maritim sau aerian și serviciile necesare până la destinația finală.", focus: "Trimite adresa, volumul și termenul dorit; menționează dacă expediția trebuie preluată sau livrată la un terminal." },
+  { slug: "irlanda", name: "Irlanda", cities: "Dublin, Cork, Galway și Limerick", intro: "Transportul România–Irlanda se planifică după destinație, tipul încărcăturii și soluția de transport disponibilă.", focus: "Precizează dacă livrarea se face în Irlanda continentală sau în Irlanda de Nord și indică adresa completă." },
+  { slug: "kazahstan", name: "Kazahstan", cities: "Astana, Almaty, Aktau și Atyrau", intro: "Pentru o expediție România–Kazahstan, modalitatea se alege după distanță, volum, termen și punctul final de livrare.", focus: "Menționează orașul și terminalul, dacă este stabilit; distanțele interne pot afecta segmentul de după sosirea mărfii." },
+  { slug: "kosovo", name: "Kosovo", cities: "Pristina, Prizren, Peja și Ferizaj", intro: "Solicitările România–Kosovo se evaluează după punctele exacte, tipul mărfii și condițiile necesare rutei.", focus: "Include localitatea, adresele și descrierea mărfii; documentele și disponibilitatea se confirmă înainte de ofertare." },
+  { slug: "letonia", name: "Letonia", cities: "Riga, Daugavpils, Liepāja și Jelgava", intro: "Pentru transport de marfă România–Letonia, ruta se analizează în funcție de localități, greutate și data pregătirii încărcăturii.", focus: "Precizează dacă adresa este în Riga sau în altă regiune și include codul poștal și programul de recepție." },
+  { slug: "liechtenstein", name: "Liechtenstein", cities: "Vaduz, Schaan, Balzers și Triesen", intro: "Expedițiile România–Liechtenstein se planifică pornind de la adresa exactă și de la caracteristicile mărfii.", focus: "Trimite adresa de livrare și detaliile privind descărcarea; pentru o ofertă, localitatea singură poate să nu fie suficientă." },
+  { slug: "lituania", name: "Lituania", cities: "Vilnius, Kaunas, Klaipėda și Šiauliai", intro: "Pentru marfă către Lituania, analizăm opțiunile în funcție de destinație, volum și intervalul de livrare.", focus: "Menționează dacă destinația este un depozit, o adresă comercială sau un terminal și dacă există mai multe opriri." },
+  { slug: "luxemburg", name: "Luxemburg", cities: "Luxemburg, Esch-sur-Alzette, Differdange și Dudelange", intro: "Transportul România–Luxemburg se evaluează după ruta exactă, tipul mărfii și programul punctului de descărcare.", focus: "Adaugă codul poștal și eventualele cerințe de acces pentru vehicul la adresa de livrare." },
+  { slug: "malta", name: "Malta", cities: "Valletta, Birkirkara, Sliema și Marsaxlokk", intro: "Pentru marfă către Malta, verificăm soluțiile maritime sau aeriene și legătura până la destinația finală.", focus: "Precizează dacă este necesară livrare la adresă sau la terminal și trimite dimensiunile și greutatea încărcăturii." },
+  { slug: "moldova", name: "Republica Moldova", cities: "Chișinău, Bălți, Orhei și Cahul", intro: "O solicitare România–Republica Moldova se analizează după punctele exacte, tipul mărfii și calendarul transportului.", focus: "Include localitățile, codurile poștale și orice informații disponibile despre documentele mărfii." },
+  { slug: "monaco", name: "Monaco", cities: "Monaco-Ville, Monte Carlo, La Condamine și Fontvieille", intro: "Pentru transport România–Monaco, planificarea depinde de adresa exactă, volumul încărcăturii și accesul la livrare.", focus: "Menționează condițiile de acces, programul recepției și dacă descărcarea se face într-un spațiu cu restricții." },
+  { slug: "muntenegru", name: "Muntenegru", cities: "Podgorica, Bar, Budva și Nikšić", intro: "Transportul de marfă România–Muntenegru se analizează după destinația finală și caracteristicile expediției.", focus: "Precizează dacă punctul de livrare este în interiorul țării sau în zona de coastă și include adresa completă." },
+  { slug: "macedonia-de-nord", name: "Macedonia de Nord", cities: "Skopje, Bitola, Kumanovo și Ohrid", intro: "Pentru marfă între România și Macedonia de Nord, ruta se stabilește după localități, volum și termenul dorit.", focus: "Trimite codurile poștale și detaliile încărcăturii; programul de recepție ajută la evaluarea livrării." },
+  { slug: "norvegia", name: "Norvegia", cities: "Oslo, Bergen, Trondheim și Stavanger", intro: "Expedițiile România–Norvegia se planifică în funcție de regiune, volum și condițiile punctului de livrare.", focus: "Include adresa și codul poștal, plus informațiile pe care le ai despre documentele și manipularea mărfii." },
+  { slug: "portugalia", name: "Portugalia", cities: "Lisabona, Porto, Faro și Braga", intro: "Pentru transport România–Portugalia, oferta depinde de punctele exacte, încărcătură și flexibilitatea termenului.", focus: "Menționează dacă destinația este pe continent sau într-o regiune insulară și indică adresa ori terminalul." },
+  { slug: "romania", name: "România", domestic: true, cities: "București, Cluj-Napoca, Timișoara și Constanța", intro: "Pentru transport intern de marfă în România, analizăm traseul, tipul încărcăturii și termenul de livrare.", focus: "Trimite localitățile de încărcare și descărcare, greutatea și dimensiunile mărfii și data disponibilității." },
+  { slug: "rusia", name: "Rusia", cities: "Moscova, Sankt Petersburg, Kazan și Novosibirsk", intro: "Pentru solicitările România–Rusia verificăm disponibilitatea transportului și condițiile aplicabile înainte de a analiza o ofertă.", focus: "Trimite descrierea mărfii, localitățile și documentele disponibile; ruta și posibilitatea de transport trebuie confirmate individual." },
+  { slug: "san-marino", name: "San Marino", cities: "San Marino, Serravalle, Borgo Maggiore și Domagnano", intro: "Transportul România–San Marino se planifică după adresa exactă și după dimensiunile și greutatea expediției.", focus: "Include codul poștal și condițiile de acces și descărcare de la destinație." },
+  { slug: "serbia", name: "Serbia", cities: "Belgrad, Novi Sad, Niš și Kragujevac", intro: "Pentru marfă către Serbia, analizăm ruta, volumul și detaliile necesare la încărcare și livrare.", focus: "Precizează adresele și informațiile disponibile despre documentele mărfii, pentru evaluarea rutei." },
+  { slug: "slovacia", name: "Slovacia", cities: "Bratislava, Košice, Žilina și Nitra", intro: "Transportul România–Slovacia se evaluează după localitățile exacte, tipul mărfii și data solicitată.", focus: "Adaugă codul poștal, programul de recepție și dacă ai nevoie de camion dedicat sau grupaj." },
+  { slug: "slovenia", name: "Slovenia", cities: "Ljubljana, Maribor, Koper și Celje", intro: "Pentru expediții România–Slovenia, modalitatea potrivită se stabilește în funcție de punctele rutei și caracteristicile mărfii.", focus: "Dacă destinația este într-o zonă de coastă sau la un terminal, menționează acest lucru în cerere." },
+  { slug: "suedia", name: "Suedia", cities: "Stockholm, Göteborg, Malmö și Uppsala", intro: "Solicitările România–Suedia se analizează în funcție de regiunea de livrare, volum și termenul de transport.", focus: "Include orașul, codul poștal și dacă destinația este pe continent sau într-o zonă care necesită o legătură suplimentară." },
+  { slug: "elvetia", name: "Elveția", cities: "Zurich, Geneva, Basel și Berna", intro: "Pentru transport de marfă România–Elveția, verificăm ruta, destinația și informațiile necesare pentru expediție.", focus: "Trimite adresa completă și detaliile disponibile despre marfă și documente, pentru verificarea condițiilor înainte de ofertare." },
+  { slug: "turcia", name: "Turcia", cities: "Istanbul, Ankara, Izmir și Bursa", intro: "Pentru transport de marfă România–Turcia, analizăm varianta potrivită în funcție de oraș, marfă și documentele necesare rutei.", focus: "Indică punctele exacte de încărcare și livrare și dacă este nevoie de o soluție rutieră sau multimodală." },
+  { slug: "ucraina", name: "Ucraina", cities: "Kyiv, Liov, Odesa și Dnipro", intro: "Pentru solicitările România–Ucraina verificăm mai întâi disponibilitatea rutei și condițiile de transport pentru destinația indicată.", focus: "Trimite localitățile exacte, tipul mărfii și documentele disponibile; posibilitatea expedierii se confirmă individual." },
+  { slug: "vatican", name: "Vatican", cities: "Cetatea Vaticanului și punctele de livrare convenite în zona Romei", intro: "Transportul de marfă către Vatican se evaluează după adresa exactă, accesul la livrare și cerințele de manipulare.", focus: "Precizează punctul de livrare și intervalul disponibil; accesul și descărcarea trebuie stabilite în detaliu." }
+];
+
 const countryGroups = [
   {
     slug: "europa",
     name: "Europa",
-    note: "Rute rutiere și soluții multimodale între România și destinații europene.",
+    note: "Rute rutiere și soluții multimodale între România și țări europene, inclusiv unele destinații transcontinentale și din zona Caucazului.",
     countries: [
       { slug: "belgia", name: "Belgia", cities: "Bruxelles, Anvers, Gent și Liège", intro: "Pentru expediții între România și Belgia, ruta și modalitatea de transport se stabilesc după localitățile exacte, marfă și termenul dorit.", focus: "Menționează dacă încărcarea sau livrarea este în zona Bruxelles–Anvers, în Flandra ori în apropiere de Liège." },
       { slug: "germania", name: "Germania", cities: "Berlin, Hamburg, Frankfurt, München și Stuttgart", intro: "Transportul de marfă România–Germania poate fi planificat în funcție de regiune, volumul încărcăturii și fereastra de livrare.", focus: "Pentru o ofertă clară, precizează codul poștal sau localitatea din Germania, nu doar landul." },
@@ -51,7 +93,8 @@ const countryGroups = [
       { slug: "ungaria", name: "Ungaria", cities: "Budapesta, Győr, Debrecen și Szeged", intro: "Pe ruta România–Ungaria putem analiza opțiuni pentru încărcături complete sau parțiale, în funcție de expediția solicitată.", focus: "Oferă localitățile și intervalul de încărcare pentru a putea evalua traseul potrivit." },
       { slug: "bulgaria", name: "Bulgaria", cities: "Sofia, Plovdiv, Varna și Burgas", intro: "Pentru transport de marfă România–Bulgaria, disponibilitatea se confirmă după verificarea traseului și a cerințelor de livrare.", focus: "Adaugă localitatea, punctul de trecere preferat dacă este relevant și tipul de marfă." },
       { slug: "regatul-unit", name: "Regatul Unit", cities: "Londra, Manchester, Birmingham, Liverpool și Glasgow", intro: "Expedițiile România–Regatul Unit necesită planificarea traseului și verificarea documentelor aplicabile transportului.", focus: "Trimite adresele complete și descrierea mărfii; formalitățile și ruta se confirmă înainte de ofertare." },
-      { slug: "grecia", name: "Grecia", cities: "Atena, Salonic, Patras și Larisa", intro: "Transportul către Grecia se evaluează după destinație, tipul încărcăturii și intervalul de livrare solicitat.", focus: "Menționează dacă destinația este pe continent sau pe o insulă, pentru a include segmentul potrivit în planificare." }
+      { slug: "grecia", name: "Grecia", cities: "Atena, Salonic, Patras și Larisa", intro: "Transportul către Grecia se evaluează după destinație, tipul încărcăturii și intervalul de livrare solicitat.", focus: "Menționează dacă destinația este pe continent sau pe o insulă, pentru a include segmentul potrivit în planificare." },
+      ...additionalEuropeanCountries
     ]
   },
   {
@@ -59,7 +102,6 @@ const countryGroups = [
     name: "Asia",
     note: "Pentru distanțe intercontinentale analizăm transportul maritim, aerian și segmentele rutiere necesare.",
     countries: [
-      { slug: "turcia", name: "Turcia", cities: "Istanbul, Ankara, Izmir și Bursa", intro: "Pentru transport de marfă România–Turcia, analizăm varianta potrivită în funcție de oraș, marfă și documentele necesare rutei.", focus: "Indică punctele exacte de încărcare și livrare și dacă este nevoie de o soluție rutieră sau multimodală." },
       { slug: "china", name: "China", cities: "Shanghai, Shenzhen, Beijing, Ningbo și Guangzhou", intro: "Expedițiile România–China pot necesita o combinație de transport maritim sau aerian și transport local la capetele rutei.", focus: "Pentru ofertă, precizează dacă marfa pleacă de la furnizor, dintr-un port sau dintr-un aeroport și ce termen urmărești." },
       { slug: "emiratele-arabe-unite", name: "Emiratele Arabe Unite", cities: "Dubai, Abu Dhabi, Sharjah și Jebel Ali", intro: "Pentru marfă între România și Emiratele Arabe Unite, modalitatea de transport se alege după volum, urgență și punctele de preluare și livrare.", focus: "Menționează dacă ai nevoie de preluare de la depozit sau terminal și dacă livrarea trebuie făcută door-to-door." },
       { slug: "india", name: "India", cities: "Mumbai, Delhi, Chennai și Bengaluru", intro: "O solicitare România–India se planifică după originea mărfii, destinație, volum și termenul solicitat.", focus: "Indică portul sau aeroportul, dacă este deja stabilit, precum și cerințele de ambalare și manipulare." },
@@ -115,7 +157,7 @@ function ctaBand(label) {
 }
 
 function homePage() {
-  return '<section class="hero"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">Transport rutier, maritim și aerian</p><h1>Transport Marfă<br><em>Internațional</em></h1><p>Organizăm transporturi de marfă din România către destinații din Europa și din lume. Spune-ne ruta, marfa și termenul, iar noi analizăm opțiunile potrivite.</p><div class="hero-actions"><a class="button button-primary" href="/contact">Solicită o ofertă <span>↗</span></a><a class="button button-ghost" href="/transporturi">Descoperă transporturile <span>→</span></a></div></div><span class="hero-note">O rută clară pentru fiecare expediție</span></div></section>' +
+  return '<section class="hero"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">Transport rutier, maritim și aerian</p><h1>Transport Marfă<br><em>Internațional</em><span class="hero-title-suffix"> - Logistică</span></h1><p>Organizăm transporturi de marfă din România către destinații din Europa și din lume. Spune-ne ruta, marfa și termenul, iar noi analizăm opțiunile potrivite.</p><div class="hero-actions"><a class="button button-primary" href="/contact">Solicită o ofertă <span>↗</span></a><a class="button button-ghost" href="/transporturi">Descoperă transporturile <span>→</span></a></div></div><span class="hero-note">O rută clară pentru fiecare expediție</span></div></section>' +
     '<section class="section section-cream"><div class="container">' + heading("Soluții de transport", "Marfa ta, pe drumul potrivit.", "De la o expediție locală la un transport internațional, analizăm împreună modalitatea potrivită pentru fiecare marfă.", true) + '<div class="service-grid">' + serviceItems.map(serviceCard).join("") + "</div></div></section>" +
     '<section class="section"><div class="container split-section"><div class="split-visual"><img src="/assets/hero-truck.png" alt="Camion de marfă pe o șosea europeană" loading="lazy"><div class="experience-card"><strong>ACSR</strong><span>soluții logistice pentru afacerea ta</span></div></div><div class="split-copy"><p class="eyebrow">Despre ACSR Interlogistics</p><h2>Un singur punct de contact pentru expediția ta.</h2><p>Fiecare transport are propriile cerințe. Discutăm despre marfă, rută și termen, apoi analizăm opțiunile de transport disponibile pentru solicitarea ta.</p><ul class="check-list"><li>Planificare în funcție de marfă și destinație</li><li>Opțiuni de camion complet sau grupaj</li><li>Contact direct pentru detaliile expediției</li></ul><a href="/prezentare" class="text-link">Află mai multe despre noi <span>→</span></a></div></div></section>' +
     '<section class="stats-strip"><div class="container stats-grid"><div class="stat"><strong>Rutier</strong><span>transport intern și european</span></div><div class="stat"><strong>FTL / LTL</strong><span>camion complet sau grupaj</span></div><div class="stat"><strong>Maritim</strong><span>container complet sau grupaj</span></div><div class="stat"><strong>Aerian</strong><span>opțiuni pentru expedieri urgente</span></div></div></section>' + ctaBand();
@@ -183,7 +225,9 @@ function destinationsBody() {
     return '<a class="destination" href="#rute-' + tile.slug + '"><span>' + tile.number + " / " + tile.label + "</span><h3>" + tile.name + "</h3></a>";
   }).join("");
   const countrySections = countryGroups.map(function(group) {
-    const links = group.countries.map(function(country) {
+    const links = group.countries.slice().sort(function(a, b) {
+      return a.name.localeCompare(b.name, "ro");
+    }).map(function(country) {
       return '<a class="country-link" href="/destinatii/' + group.slug + "/" + country.slug + '">Transport marfă ' + country.name + "</a>";
     }).join("");
     return '<section class="continent-list" id="rute-' + group.slug + '"><div class="continent-list-heading"><div><p class="eyebrow">Destinații · ' + group.name + "</p><h3>Transport marfă în " + group.name + "</h3></div><p>" + group.note + '</p></div><div class="country-links">' + links + "</div></section>";
@@ -196,10 +240,23 @@ function contactBody() {
 }
 
 function countryPage(country) {
-  const pageTitle = "Transport marfă România–" + country.name;
-  const modeCopy = country.continentSlug === "europa"
-    ? "Camion complet (FTL) sau transport în grupaj (LTL), în funcție de volum și de cerințele încărcăturii."
+  const isDomestic = Boolean(country.domestic);
+  const pageTitle = isDomestic ? "Transport marfă intern în România" : "Transport marfă România–" + country.name;
+  const routeHeading = isDomestic ? "Transport intern de marfă în România." : "Transport marfă din România către " + country.name + " și retur.";
+  const metaTitle = isDomestic
+    ? "Transport marfă internă în România | ACSR Interlogistics"
+    : "Transport marfă " + country.name + " din România | ACSR Interlogistics";
+  const description = isDomestic
+    ? "Solicită o ofertă pentru transport intern de marfă în România. Include ruta, încărcătura și termenul dorit."
+    : "Solicită o ofertă pentru transport marfă România–" + country.name + ". Analizăm ruta, tipul încărcăturii și opțiunile de transport disponibile.";
+  const modeCopy = isDomestic
+    ? "Transport rutier intern cu camion complet sau în grupaj, analizat după traseu, volum și termen."
+    : country.continentSlug === "europa"
+    ? "Transport rutier complet sau în grupaj, unde ruta permite; pentru insule și destinații transcontinentale analizăm și segmente maritime sau aeriene."
     : "Transport maritim sau aerian, cu segmente rutiere analizate la plecare și la destinație, în funcție de expediție.";
+  const routeCards = isDomestic
+    ? '<article class="info-card"><span class="service-number">RUTA 01</span><h3>Încărcare și livrare în România</h3><p>Trimite localitățile, adresele, tipul mărfii și data la care aceasta este pregătită.</p></article><article class="info-card"><span class="service-number">RUTA 02</span><h3>Distribuție internă</h3><p>Include numărul de puncte de livrare și condițiile de acces sau descărcare.</p></article>'
+    : '<article class="info-card"><span class="service-number">RUTA 01</span><h3>România → ' + country.name + '</h3><p>Trimite localitatea de încărcare, adresa de destinație, tipul mărfii și data la care aceasta este pregătită.</p></article><article class="info-card"><span class="service-number">RUTA 02</span><h3>' + country.name + ' → România</h3><p>Putem analiza și transportul de retur. Include punctul de preluare, destinația din România și condițiile de manipulare.</p></article>';
   const related = allCountries.filter(function(item) {
     return item.continentSlug === country.continentSlug && item.slug !== country.slug;
   }).slice(0, 5).map(function(item) {
@@ -213,17 +270,14 @@ function countryPage(country) {
     kicker: "Destinații / " + country.continent,
     title: pageTitle,
     intro: country.intro,
-    metaTitle: "Transport marfă " + country.name + " din România | ACSR Interlogistics",
-    description: "Solicită o ofertă pentru transport marfă România–" + country.name + ". Analizăm ruta, tipul încărcăturii și opțiunile de transport disponibile.",
+    metaTitle: metaTitle,
+    description: description,
     navKey: "destinatii",
     body: `
       <section class="section section-cream">
         <div class="container">
-          ${heading("Transport internațional de marfă", "Transport marfă din România către " + country.name + " și retur.", country.intro, false)}
-          <div class="route-grid">
-            <article class="info-card"><span class="service-number">RUTA 01</span><h3>România → ${country.name}</h3><p>Trimite localitatea de încărcare, adresa de destinație, tipul mărfii și data la care aceasta este pregătită.</p></article>
-            <article class="info-card"><span class="service-number">RUTA 02</span><h3>${country.name} → România</h3><p>Putem analiza și transportul de retur. Include punctul de preluare, destinația din România și condițiile de manipulare.</p></article>
-          </div>
+          ${heading(isDomestic ? "Transport intern de marfă" : "Transport internațional de marfă", routeHeading, country.intro, false)}
+          <div class="route-grid">${routeCards}</div>
         </div>
       </section>
       <section class="section">
@@ -288,7 +342,7 @@ function setMeta(selector, attribute, value) {
 }
 
 function updateSeo(page, path) {
-  const title = page.metaTitle || "Transport marfă internațional | ACSR Interlogistics";
+  const title = page.metaTitle || "Transport marfă internațional - Logistică | ACSR Interlogistics";
   const description = page.description || "Transport marfă rutier, maritim și aerian din România către destinații internaționale. Cere o ofertă de la ACSR Interlogistics.";
   const canonical = SITE_URL + (path === "/" ? "/" : path);
   document.title = title;
@@ -331,12 +385,16 @@ function pageForPath(path) {
     window.history.replaceState(null, "", "/prezentare");
     path = "/prezentare";
   }
+  if (path === "/destinatii/asia/turcia") {
+    window.history.replaceState(null, "", "/destinatii/europa/turcia");
+    path = "/destinatii/europa/turcia";
+  }
   if (path === "/") return {
     page: {
       kicker: "Acasă",
       title: "Transport marfă internațional",
       intro: "Transport rutier, maritim și aerian din România către destinații internaționale.",
-      metaTitle: "Transport marfă internațional | ACSR Interlogistics",
+      metaTitle: "Transport marfă internațional - Logistică | ACSR Interlogistics",
       description: "Transport marfă internațional din România. ACSR Interlogistics analizează opțiuni de transport rutier, maritim și aerian.",
       navKey: "home"
     },

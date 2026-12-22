@@ -1,6 +1,6 @@
 # ACSR Interlogistics — site static
 
-Site de prezentare în română, realizat cu HTML, CSS și JavaScript simplu. Include pagini despre companie, transporturi, servicii, tipuri de marfă, contact și destinații individuale pentru țări din Europa, Asia, America și Africa.
+Site de prezentare în română, realizat cu HTML, CSS și JavaScript simplu. Include pagini despre companie, transporturi, servicii, tipuri de marfă, contact, toate țările europene (cu destinații transcontinentale și din Caucaz) și destinații selectate din Asia, America și Africa.
 
 ## Rute și SEO
 
