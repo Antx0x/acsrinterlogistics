@@ -1,7 +1,7 @@
 const SITE_URL = "https://acsrinterlogistics.ro";
 const PHONE_NUMBERS = [
-  { display: "0740 908 629", href: "+40740908629" },
-  { display: "0774 247 709", href: "+40774247709" }
+  { display: "0774 247 709", href: "+40774247709" },
+  { display: "0740 908 629", href: "+40740908629" }
 ];
 
 const serviceItems = [
@@ -209,7 +209,7 @@ const pages = {
     title: "Cere o ofertă pentru transportul tău de marfă.",
     intro: "Trimite ruta, tipul mărfii și termenul dorit. Revenim cu întrebările necesare pentru analiza solicitării.",
     metaTitle: "Contact și ofertă transport marfă | ACSR Interlogistics",
-    description: "Contactează ACSR Interlogistics pentru transport marfă rutier, maritim sau aerian. Sună la 0740 908 629 ori 0774 247 709.",
+    description: "Contactează ACSR Interlogistics pentru transport marfă rutier, maritim sau aerian. Sună la 0774 247 709 ori 0740 908 629.",
     body: contactBody()
   }
 };
