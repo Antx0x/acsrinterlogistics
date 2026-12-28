@@ -491,5 +491,31 @@ window.addEventListener("hashchange", function() {
     if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
+
+const whatsappWidget = document.getElementById("whatsapp-widget");
+const whatsappLauncher = document.getElementById("whatsapp-launcher");
+const whatsappPanel = document.getElementById("whatsapp-panel");
+const whatsappClose = document.getElementById("whatsapp-close");
+
+function setWhatsAppPanelOpen(isOpen, restoreFocus) {
+  whatsappPanel.hidden = !isOpen;
+  whatsappLauncher.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) whatsappClose.focus();
+  else if (restoreFocus) whatsappLauncher.focus();
+}
+
+whatsappLauncher.addEventListener("click", function() {
+  setWhatsAppPanelOpen(whatsappPanel.hidden, false);
+});
+whatsappClose.addEventListener("click", function() {
+  setWhatsAppPanelOpen(false, true);
+});
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && !whatsappPanel.hidden) setWhatsAppPanelOpen(false, true);
+});
+document.addEventListener("pointerdown", function(event) {
+  if (!whatsappPanel.hidden && !whatsappWidget.contains(event.target)) setWhatsAppPanelOpen(false, false);
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
 render();
